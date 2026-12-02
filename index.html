@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedGrid ERAS — Multi-Hospital Emergency Resource Allocation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" id="brandHomeLink">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v18M3 12h18" stroke-linecap="round"/>
+              <rect x="4" y="4" width="16" height="16" rx="4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">MedGrid ERAS</span>
+            <span class="brand-tag">Emergency Command</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Current User Role Pill inside Sidebar -->
+      <div class="sidebar-role-card" id="sidebarRoleCard"></div>
+
+      <!-- Dynamic Role-Aware Navigation Menu -->
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-footer-btn" id="resetDemoBtn" title="Reset all LocalStorage demo data to default sample records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Reset Demo Data</span>
+        </button>
+        <button type="button" class="sidebar-footer-btn danger" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round"/>
+            <polyline points="16 17 21 12 16 7" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="21" y1="12" x2="9" y2="12" stroke-linecap="round"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="menuToggleBtn" aria-label="Toggle navigation sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+              <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
+              <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="page-heading-wrap">
+            <h1 id="topbarTitle" class="topbar-title">Executive Dashboard</h1>
+            <span class="demo-pill" title="All data, authentication, and ambulance tracking are simulated locally in LocalStorage.">
+              Simulated Demo
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Hospital Scope Filter -->
+          <div class="hospital-scope-wrap" title="Filter active view by hospital">
+            <label for="globalHospitalSelect" class="sr-only">Hospital Filter</label>
+            <select id="globalHospitalSelect" class="topbar-select"></select>
+          </div>
+
+          <!-- Quick Demo Role Switcher -->
+          <div class="role-switch-wrap" title="Switch demo role to preview role-based dashboard views">
+            <label for="quickRoleSwitch" class="sr-only">Switch Demo Role</label>
+            <select id="quickRoleSwitch" class="topbar-select accent"></select>
+          </div>
+
+          <!-- Alerts Notification Bell -->
+          <button type="button" class="icon-btn notif-btn" id="alertsBtn" aria-label="View system alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="alertsBadge">0</span>
+          </button>
+
+          <!-- User Profile Button -->
+          <button type="button" class="user-profile-btn" id="profileBtn" aria-label="Manage profile">
+            <span class="user-avatar" id="topbarAvatar">EV</span>
+            <span class="user-meta">
+              <span class="user-name" id="topbarUserName">Dr. Elena Vance</span>
+              <span class="user-role" id="topbarUserRole">Super Admin</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Simulation Transparency Banner -->
+      <div class="sim-banner" id="simBanner">
+        <div class="sim-banner-inner">
+          <span class="sim-dot" aria-hidden="true"></span>
+          <span>
+            <strong>Demonstration Environment:</strong> Stored locally via browser <code>LocalStorage</code> across 5 sample hospitals. Login authentication, priority triage scoring, and ambulance map coordinates are simulated for demonstration purposes only.
+          </span>
+          <button type="button" class="sim-banner-close" id="dismissSimBannerBtn" aria-label="Hide notice">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Main Content Container -->
+      <main class="main-content" id="mainContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Application Modal -->
+  <div class="modal-overlay" id="appModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="appModalDialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="appModalTitle">Modal Title</h2>
+        <button type="button" class="icon-btn" id="appModalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-overlay" id="confirmModal" aria-hidden="true" role="alertdialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+        <button type="button" class="icon-btn" id="confirmModalClose" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Chart Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Core & Feature Scripts (Pure Vanilla ES6+) -->
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="hospitals.js"></script>
+  <script src="beds.js"></script>
+  <script src="doctors.js"></script>
+  <script src="staff.js"></script>
+  <script src="benefits.js"></script>
+  <script src="ambulances.js"></script>
+  <script src="pharmacy.js"></script>
+  <script src="patients.js"></script>
+  <script src="analytics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

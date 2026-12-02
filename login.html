@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MedGrid Multi-Hospital Emergency System (Demo)</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-layout">
+    <!-- Left Brand & Network Overview Panel -->
+    <aside class="brand-panel">
+      <div class="brand-panel-inner">
+        <div class="brand-logo">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v18M3 12h18" stroke-linecap="round"/>
+              <rect x="4" y="4" width="16" height="16" rx="4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">MedGrid ERAS</span>
+            <span class="brand-subtitle">Multi-Hospital Emergency Resource Allocation</span>
+          </div>
+        </div>
+
+        <h1 class="hero-heading">Coordinated Emergency Care Across Five Connected Hospitals</h1>
+        <p class="hero-copy">
+          Monitor ICU &amp; trauma bed availability, assign physicians, dispatch simulated EMS fleets, balance hospital pharmacy stocks, and manage clinical staff benefits from one unified command interface.
+        </p>
+
+        <div class="demo-notice-card" role="note">
+          <div class="demo-notice-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <span>Interactive Client-Side Demonstration</span>
+          </div>
+          <p>
+            This application runs 100% locally in your browser using <strong>LocalStorage</strong> and realistic sample data. Login is a <strong>simulated role switcher</strong> (not production security), ambulance tracking is simulated (not live GPS), and hospitals are not connected to external clinical databases.
+          </p>
+        </div>
+
+        <div class="feature-highlights">
+          <div class="highlight-item">
+            <span class="highlight-stat">5</span>
+            <span class="highlight-label">Sample Hospitals &amp; Side-by-Side Comparison</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-stat">6</span>
+            <span class="highlight-label">Role-Based Views &amp; Custom Dashboards</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-stat">100%</span>
+            <span class="highlight-label">Pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Auth & Quick Role Panel -->
+    <main class="auth-panel-wrapper">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" data-tab="signInPanel" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab-btn" data-tab="registerPanel" role="tab" aria-selected="false">Create Demo Account</button>
+        </div>
+
+        <div id="authFeedback" class="auth-feedback" role="alert" aria-live="polite"></div>
+
+        <!-- Sign In Form -->
+        <section id="signInPanel" class="auth-panel active">
+          <div class="panel-header">
+            <h2>Sign in to Command Portal</h2>
+            <p>Enter demo credentials below or choose any role card for instant access.</p>
+          </div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input id="loginEmail" type="email" value="superadmin@mhms.demo" placeholder="e.g. superadmin@mhms.demo" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Demo Password</label>
+              <input id="loginPassword" type="password" value="demo123" placeholder="Enter demo password (demo123)" required />
+            </div>
+            <button type="submit" class="btn-primary-full">Sign In (Simulated)</button>
+          </form>
+
+          <div class="divider"><span>Or Launch Instantly With a Demo Role</span></div>
+
+          <div id="demoRoleGrid" class="demo-role-grid"></div>
+        </section>
+
+        <!-- Register Form -->
+        <section id="registerPanel" class="auth-panel">
+          <div class="panel-header">
+            <h2>Register Demo Profile</h2>
+            <p>Stored locally in browser LocalStorage. Choose your role to test tailored dashboard permissions.</p>
+          </div>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input id="regName" type="text" placeholder="Dr. Jordan Taylor" required />
+              </div>
+              <div class="form-group">
+                <label for="regPhone">Phone Number</label>
+                <input id="regPhone" type="tel" placeholder="+1 (555) 204-8820" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input id="regEmail" type="email" placeholder="jordan.taylor@mhms.demo" required />
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Demo Password</label>
+                <input id="regPassword" type="password" placeholder="Min. 4 characters" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regRole">Role</label>
+                <select id="regRole">
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Hospital Admin">Hospital Admin</option>
+                  <option value="Doctor" selected>Doctor</option>
+                  <option value="Nurse">Nurse</option>
+                  <option value="Ambulance Driver">Ambulance Driver</option>
+                  <option value="Pharmacist">Pharmacist</option>
+                </select>
+              </div>
+              <div class="form-group" id="regHospitalWrap">
+                <label for="regHospital">Assigned Hospital</label>
+                <select id="regHospital"></select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-full">Create Demo Account &amp; Enter</button>
+          </form>
+        </section>
+
+        <div class="auth-footer">
+          <span>Demo data stored in LocalStorage.</span>
+          <button type="button" id="resetLoginDemoBtn" class="btn-link-subtle">Restore Default Sample Data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
